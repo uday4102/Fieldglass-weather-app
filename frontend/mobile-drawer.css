@@ -1,0 +1,127 @@
+.sidebar-backdrop {
+  display: none;
+}
+
+@media (max-width: 800px) {
+  body.drawer-open {
+    overflow: hidden;
+    padding-right: var(--drawer-scrollbar-width, 0px);
+  }
+
+  body.drawer-open .app-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: min(84vw, 320px);
+    max-width: calc(100vw - 24px);
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 24px 14px 18px;
+    transform: translate3d(-100%, 0, 0);
+    transition: transform 240ms ease;
+    z-index: 21;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  body.drawer-open .sidebar {
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .sidebar.open {
+    left: 0;
+    transform: translate3d(0, 0, 0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .sidebar .brand-mark {
+    padding-bottom: 24px;
+  }
+
+  .sidebar .brand-mark > div,
+  .sidebar .nav__item span,
+  .sidebar .sidebar-footer span:last-child {
+    display: block;
+  }
+
+  .sidebar .nav {
+    flex: 0 0 auto;
+  }
+
+  .sidebar .nav__item {
+    justify-content: flex-start;
+    min-height: 44px;
+  }
+
+  .sidebar .sidebar-footer {
+    position: static;
+    margin-top: auto;
+    padding-top: 20px;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(2, 10, 26, 0.54);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 200ms ease, visibility 200ms ease;
+  }
+
+  body.drawer-open .sidebar-backdrop {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .mobile-menu {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    top: 13px;
+    right: 14px;
+    z-index: 30;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .sidebar-backdrop {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (min-width: 801px) and (max-width: 1450px) {
+  .app-shell > .main {
+    flex: 1 1 0%;
+    min-width: 0;
+    width: auto;
+    margin: 0;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
